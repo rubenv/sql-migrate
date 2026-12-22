@@ -119,6 +119,8 @@ Set up a source of migrations, this can be from memory, from a set of files or f
 		Dir:      "migrations",
 	}
 
+MemoryMigrationSource sorts migrations by their Id, independently of their order in the slice. IDs with a leading number are sorted numerically by that prefix, followed by IDs without one in lexicographic order. For example, migration_1, migration_2, and migration_10 sort as migration_1, migration_10, migration_2. For new migrations, use IDs such as 1_migration, 2_migration, and 10_migration for numeric ordering.
+
 Then use the Exec function to upgrade your database:
 
 	db, err := sql.Open("sqlite3", filename)
