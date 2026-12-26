@@ -81,6 +81,18 @@ func (*SqlParseSuite) TestSplitStatements(c *C) {
 	}
 }
 
+func (*SqlParseSuite) TestUnknownMigrationCommand(c *C) {
+	// A malformed Down command must not leave the DROP in the Up section.
+	const sql = `-- +migrate Up
+CREATE TABLE foo (id int);
+-- +migrate Down;
+DROP TABLE foo;
+`
+	migration, err := ParseMigration(strings.NewReader(sql))
+	c.Assert(err, ErrorMatches, `ERROR: unknown migration command "Down;"`)
+	c.Assert(migration, IsNil)
+}
+
 func (*SqlParseSuite) TestIntentionallyBadStatements(c *C) {
 	for _, test := range intentionallyBad {
 		_, err := ParseMigration(strings.NewReader(test))

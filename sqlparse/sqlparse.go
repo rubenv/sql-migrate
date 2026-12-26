@@ -166,6 +166,9 @@ func ParseMigration(r io.ReadSeeker) (*ParsedMigration, error) {
 					statementEnded = ignoreSemicolons
 					ignoreSemicolons = false
 				}
+
+			default:
+				return nil, fmt.Errorf("ERROR: unknown migration command %q", cmd.Command)
 			}
 		}
 
